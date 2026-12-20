@@ -1,0 +1,144 @@
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Activity, Calendar, Volume2, VolumeX } from 'lucide-react';
+import logoWatermark from '../../assets/logos/logo.png';
+import promoVideo from '../../assets/videos/promo_nitor.mp4';
+import { HERO_DATA } from '../data/siteData';
+
+export default function HeroSection({ onScheduleDemo }) {
+  const videoRef = useRef(null);
+  const [isMuted, setIsMuted] = useState(true);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    videoEl.muted = true;
+    setIsMuted(true);
+    videoEl.play().catch(() => {});
+  }, []);
+
+  function handleToggleSound() {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    const nextMuted = !videoEl.muted;
+    videoEl.muted = nextMuted;
+    setIsMuted(nextMuted);
+    if (videoEl.paused) {
+      videoEl.play().catch(() => {});
+    }
+  }
+
+  return (
+    <section
+      id="top"
+      className="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20"
+    >
+      {/* Subtle radial glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[420px] w-[780px] rounded-full bg-emerald-200/25 blur-3xl"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Watermark behind hero title */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 select-none opacity-[0.06]"
+        >
+          <img
+            src={logoWatermark}
+            alt=""
+            className="h-28 w-auto object-contain sm:h-36"
+          />
+        </div>
+
+        {/* Center Hero Copy */}
+        <div className="relative mx-auto max-w-3xl text-center">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-medium text-emerald-800 shadow-xs">
+            <Activity className="h-3.5 w-3.5 text-emerald-600" />
+            <span>{HERO_DATA.badge}</span>
+          </div>
+
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.12]">
+            {HERO_DATA.titleStart}{' '}
+            <span className="block text-brand-600">{HERO_DATA.titleHighlight}</span>
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            {HERO_DATA.subtitle}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#solutions"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-900/10 transition hover:bg-brand-700"
+            >
+              {HERO_DATA.primaryCta}
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <button
+              type="button"
+              onClick={onScheduleDemo}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-emerald-200 hover:bg-emerald-50/40 hover:text-emerald-800 cursor-pointer"
+            >
+              <Calendar className="h-4 w-4 text-emerald-700" />
+              {HERO_DATA.secondaryCta}
+            </button>
+          </div>
+
+          {/* Stats Row */}
+          <div className="mx-auto mt-9 max-w-xl rounded-2xl border border-slate-200/80 bg-white/95 px-4 py-4 shadow-sm shadow-slate-900/5">
+            <div className="grid grid-cols-3 divide-x divide-slate-200/80">
+              {HERO_DATA.stats.map((stat) => (
+                <div key={stat.label} className="px-2 text-center">
+                  <div className="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                    {stat.value}
+                  </div>
+                  <div className="mt-0.5 text-[11px] font-medium text-slate-500 sm:text-xs">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Hero Promo Video Showcase */}
+        <div className="mx-auto mt-10 max-w-4xl">
+          <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-xl shadow-emerald-950/10 sm:p-3">
+            <div className="relative overflow-hidden rounded-xl bg-slate-950">
+              <video
+                ref={videoRef}
+                src={promoVideo}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="aspect-video w-full object-cover"
+              />
+
+              <button
+                type="button"
+                onClick={handleToggleSound}
+                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/75 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-slate-900 cursor-pointer"
+              >
+                {isMuted ? (
+                  <>
+                    <VolumeX className="h-3.5 w-3.5 text-slate-200" />
+                    <span>Sound Off</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="h-3.5 w-3.5 text-emerald-400" />
+                    <span>Sound On</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
