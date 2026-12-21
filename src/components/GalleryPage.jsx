@@ -1,142 +1,129 @@
 import { useState, useEffect } from 'react';
-import { LayoutGrid, X } from 'lucide-react';
-import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/siteData';
-import ParticleBackground from './ParticleBackground';
+import { X, Maximize2, Minimize2 } from 'lucide-react';
+
+const OPERATION_IMAGES = [
+  '556822284_790573320406315_504258146249110290_n.jpg',
+  '559579672_790573210406326_3369008753610275512_n.jpg',
+  '588067114_834891465974500_3454524350293387076_n.jpg',
+  '640179499_904487015681611_3897347350539133107_n.jpg',
+  '641505854_904487075681605_2382543698690845826_n.jpg',
+  '772036612_1040513728745605_1554897321016197436_n.jpg',
+  'img6.jpg',
+  'IMG_2933.jpg',
+  'IMG_2938.jpg',
+];
+
+function srcFor(name) {
+  return new URL(`../../assets/images/operations/${name}`, import.meta.url).href;
+}
 
 export default function GalleryPage() {
-  const [selectedCategory, setSelectedCategory] = useState('All Implementations');
-  const [lightboxItem, setLightboxItem] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    if (!lightboxItem) return;
+    if (!open) return;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setLightboxItem(null);
+      if (e.key === 'Escape') setOpen(false);
+      else if (e.key === 'ArrowLeft') setActiveIndex((i) => (i - 1 + OPERATION_IMAGES.length) % OPERATION_IMAGES.length);
+      else if (e.key === 'ArrowRight') setActiveIndex((i + 1) % OPERATION_IMAGES.length);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxItem]);
-
-  const filteredItems =
-    selectedCategory === 'All Implementations'
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
+  }, [open]);
 
   return (
     <section
       id="gallery"
-      className="relative min-h-[calc(100vh-140px)] overflow-hidden bg-gradient-to-b from-[#F4F9F5] to-[#F7FBF8] py-12 sm:py-16"
+      className="relative min-h-[calc(100vh-140px)] overflow-hidden bg-white py-12 sm:py-16"
     >
-      <ParticleBackground variant="light" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Header Block */}
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-white px-3.5 py-1 text-xs font-medium text-emerald-800 shadow-xs">
-            <LayoutGrid className="h-3.5 w-3.5 text-emerald-600" />
-            <span>Field Implementations</span>
-          </div>
-
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Our Gallery
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Explore our successful implementations, hospital partnerships, and clinical software
-            deployments across Bangladesh.
-          </p>
-        </div>
-
-        {/* Category Filter Tabs */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-          {GALLERY_CATEGORIES.map((category) => {
-            const isActive = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm cursor-pointer ${
-                  isActive
-                    ? 'bg-brand-700 text-white shadow-sm'
-                    : 'border border-slate-200/90 bg-white text-slate-600 hover:border-emerald-200 hover:text-emerald-800'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 3-Column Gallery Grid */}
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredItems.map((item) => (
-            <article
-              key={item.id}
-              onClick={() => setLightboxItem(item)}
-              className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-lg cursor-pointer"
+        {/* Two-Column Minimalist Gallery (original aspect ratio intact) */}
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-2 max-w-5xl mx-auto">
+          {OPERATION_IMAGES.map((name, index) => (
+            <div
+              key={name}
+              onClick={() => {
+                setActiveIndex(index);
+                setOpen(true);
+              }}
+              className="overflow-hidden rounded-2xl border border-slate-200/60 bg-white shadow-sm transition-shadow hover:shadow-md cursor-pointer"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+              <div className="relative w-full overflow-hidden">
                 <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                  src={srcFor(name)}
+                  alt=""
+                  className="w-full h-auto block object-contain transition-transform duration-500 hover:scale-102"
                 />
               </div>
-
-              <div className="p-5">
-                <span className="text-[11px] font-semibold tracking-wide text-emerald-700">
-                  {item.category}
-                </span>
-                <h2 className="mt-1 text-base font-bold text-slate-900 group-hover:text-emerald-800">
-                  {item.title}
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
-                  {item.description}
-                </p>
-              </div>
-            </article>
+            </div>
           ))}
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {lightboxItem && (
+      {/* Fullscreen Lightbox */}
+      {open && (
         <div
           role="dialog"
           aria-modal="true"
-          onClick={() => setLightboxItem(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-xs"
+          aria-label="Image preview"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black p-4 sm:p-6"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
         >
           <div
+            className="relative w-full max-w-full max-h-[90vh] flex flex-col items-center justify-center overflow-hidden outline-none"
+            tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl"
           >
             <button
               type="button"
               aria-label="Close preview"
-              onClick={() => setLightboxItem(null)}
-              className="absolute top-3 right-3 z-10 rounded-full bg-slate-900/75 p-2 text-white transition hover:bg-slate-900 cursor-pointer"
+              onClick={() => setOpen(false)}
+              className="absolute top-4 right-4 z-20 rounded-full bg-black/60 p-2 text-white transition hover:bg-black/80 cursor-pointer"
             >
-              <X className="h-5 w-5" />
+              <X className="h-6 w-6" />
             </button>
 
-            <div className="bg-slate-950">
-              <img
-                src={lightboxItem.image}
-                alt={lightboxItem.title}
-                className="max-h-[70vh] w-full object-contain"
-              />
-            </div>
+            <button
+              type="button"
+              aria-label="Previous image"
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveIndex((i) => (i - 1 + OPERATION_IMAGES.length) % OPERATION_IMAGES.length);
+              }}
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/60 p-2 text-white transition hover:bg-black/80 cursor-pointer hidden sm:flex"
+            >
+              <Maximize2 className="h-6 w-6 rotate-180" />
+            </button>
 
-            <div className="p-5 sm:p-6">
-              <span className="text-xs font-semibold text-emerald-700">
-                {lightboxItem.category}
-              </span>
-              <h3 className="mt-1 text-lg font-extrabold text-slate-900">
-                {lightboxItem.title}
-              </h3>
-              <p className="mt-1.5 text-sm text-slate-600">{lightboxItem.description}</p>
-            </div>
+            <button
+              type="button"
+              aria-label="Next image"
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveIndex((i + 1) % OPERATION_IMAGES.length);
+              }}
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/60 p-2 text-white transition hover:bg-black/80 cursor-pointer hidden sm:flex"
+            >
+              <Maximize2 className="h-6 w-6" />
+            </button>
+
+            <img
+              src={srcFor(OPERATION_IMAGES[activeIndex])}
+              alt=""
+              className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl transition-opacity duration-300"
+            />
           </div>
+
+          <span
+            aria-hidden="true"
+            className="absolute bottom-4 right-4 z-20 text-xs font-medium text-white/70"
+          >
+            {activeIndex + 1} / {OPERATION_IMAGES.length}
+          </span>
         </div>
       )}
     </section>

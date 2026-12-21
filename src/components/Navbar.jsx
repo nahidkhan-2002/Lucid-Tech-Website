@@ -6,7 +6,7 @@ import { CONTACT_INFO } from '../data/siteData';
 
 const NAV_ITEMS = [
   { label: 'Home', page: 'home', hash: '#top' },
-  { label: 'About', page: 'home', hash: '#partners' },
+  { label: 'About', page: 'about', hash: '#about' },
   { label: 'Services', page: 'home', hash: '#services' },
   { label: 'Products', page: 'home', hash: '#solutions' },
   { label: 'Gallery', page: 'gallery', hash: '#gallery' },
@@ -32,7 +32,8 @@ export default function Navbar({ activePage, onNavigate, onRequestDemo }) {
     return (
       (item.page === 'gallery' && activePage === 'gallery') ||
       (item.label === 'Products' && activePage === 'product') ||
-      (item.label === 'Home' && activePage === 'home')
+      (item.label === 'Home' && activePage === 'home') ||
+      (item.label === 'About' && activePage === 'about')
     );
   }
 
@@ -141,13 +142,14 @@ export default function Navbar({ activePage, onNavigate, onRequestDemo }) {
                 })}
               </nav>
 
-              <button
-                type="button"
-                onClick={onRequestDemo}
-                className="inline-flex items-center rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-emerald-900/20 transition hover:bg-brand-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 cursor-pointer"
+              <a
+                href={`https://wa.me/8801894839309`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-emerald-900/20 transition hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
               >
-                Request Demo
-              </button>
+                Contact Us
+              </a>
             </div>
 
             {/* Mobile toggle */}
@@ -182,7 +184,7 @@ export default function Navbar({ activePage, onNavigate, onRequestDemo }) {
                     </button>
                   );
                 })}
-                <button
+                {/* <button
                   type="button"
                   onClick={() => {
                     setMobileOpen(false);
@@ -191,7 +193,7 @@ export default function Navbar({ activePage, onNavigate, onRequestDemo }) {
                   className="mt-2 inline-flex items-center justify-center rounded-full bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md cursor-pointer"
                 >
                   Request Demo
-                </button>
+                </button> */}
               </div>
             </div>
           )}

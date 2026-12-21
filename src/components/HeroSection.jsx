@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Activity, Calendar, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, Activity, ShieldCheck, Volume2, VolumeX } from 'lucide-react';
 import logoWatermark from '../../assets/logos/logo.png';
 import promoVideo from '../../assets/videos/promo_nitor.mp4';
 import { HERO_DATA } from '../data/siteData';
 
-export default function HeroSection({ onScheduleDemo }) {
+export default function HeroSection({ handleNavigate }) {
   const videoRef = useRef(null);
   const [isMuted, setIsMuted] = useState(true);
 
@@ -77,11 +77,11 @@ export default function HeroSection({ onScheduleDemo }) {
             </a>
             <button
               type="button"
-              onClick={onScheduleDemo}
+              onClick={() => handleNavigate('certifications', '#certifications')}
               className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-emerald-200 hover:bg-emerald-50/40 hover:text-emerald-800 cursor-pointer"
             >
-              <Calendar className="h-4 w-4 text-emerald-700" />
-              {HERO_DATA.secondaryCta}
+              <ShieldCheck className="h-4 w-4 text-emerald-700" />
+              Certifications
             </button>
           </div>
 
@@ -91,7 +91,7 @@ export default function HeroSection({ onScheduleDemo }) {
               {HERO_DATA.stats.map((stat) => (
                 <div key={stat.label} className="px-2 text-center">
                   <div className="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
-                    {stat.value}
+                    {stat.value}{stat.suffix}
                   </div>
                   <div className="mt-0.5 text-[11px] font-medium text-slate-500 sm:text-xs">
                     {stat.label}

@@ -11,6 +11,10 @@ import ProductDetailPage from './components/ProductDetailPage';
 import Footer from './components/Footer';
 import DetailModal from './components/DetailModal';
 import ParticleBackground from './components/ParticleBackground';
+import SplashScreen from './components/SplashScreen';
+import AboutUs from './components/AboutUs';
+import CertificationsSection from './components/CertificationsSection';
+import NumberSlot from './components/NumberSlot';
 
 function parseRouteFromHash() {
   const hash = window.location.hash;
@@ -32,6 +36,7 @@ export default function App() {
   const [selectedProductId, setSelectedProductId] = useState(initialRoute.productId);
   const [selectedService, setSelectedService] = useState(null);
   const [prefillSubject, setPrefillSubject] = useState('');
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -88,15 +93,19 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
-      <Navbar
-        activePage={activePage}
-        onNavigate={handleNavigate}
-        onRequestDemo={() => handleRequestDemo('LUCIDCare HMS / LIS / QMS Demo Request')}
-      />
+      <SplashScreen onDone={() => setMounted(true)} />
 
-      <main className="flex-1">
+      <main
+        className={`flex-1 ${mounted ? 'load-fade-in' : 'opacity-0'}`}
+      >
+        <Navbar
+          activePage={activePage}
+          onNavigate={handleNavigate}
+          onRequestDemo={() => handleRequestDemo('LUCIDCare HMS / LIS / QMS Demo Request')}
+        />
+
         {activePage === 'gallery' ? (
-          <div className="animate-page-enter">
+          <div className="animate-page-enter load-entrance load-delay-1">
             <GalleryPage />
           </div>
         ) : activePage === 'product' ? (
@@ -106,26 +115,31 @@ export default function App() {
             onBackHome={() => handleNavigate('home', '#top')}
             onContactSales={handleRequestDemo}
           />
+        ) : activePage === 'about' ? (
+          <AboutUs />
+        ) : activePage === 'certifications' ? (
+          <CertificationsSection />
         ) : (
-          <div className="animate-page-enter">
+          <div className="animate-page-enter load-entrance load-delay-1">
             {/* Light Theme Band with Emerald Particle Network */}
             <div className="relative overflow-hidden bg-gradient-to-b from-[#F2F8F4] via-[#F7FAF8] to-[#F6F9F8]">
               <ParticleBackground variant="light" />
               <HeroSection
-                onScheduleDemo={() => handleRequestDemo('LUCIDCare HMS / LIS / QMS Demo Request')}
+                handleNavigate={handleNavigate}
+                className="load-entrance load-delay-2"
               />
-              <ServicesSection onSelectService={setSelectedService} />
-              <SolutionsSection onSelectSolution={handleOpenProduct} />
-              <PartnersSection />
+              <ServicesSection onSelectService={setSelectedService} className="load-entrance load-delay-3" />
+              <SolutionsSection onSelectSolution={handleOpenProduct} className="load-entrance load-delay-4" />
+              <PartnersSection className="load-entrance load-delay-5" />
             </div>
           </div>
         )}
 
         {/* Dark Navy Theme Band with Soft Mint Particle Network */}
-        <div className="relative overflow-hidden bg-navy-900">
+        <div className={`relative overflow-hidden bg-navy-900 ${mounted ? 'load-entrance load-delay-6' : 'opacity-0'}`}>
           <ParticleBackground variant="dark" />
-          {activePage === 'home' && <TeamSection />}
-          <ContactSection prefillSubject={prefillSubject} />
+          {activePage === 'home' && <TeamSection className="load-entrance load-delay-2" />}
+          <ContactSection prefillSubject={prefillSubject} className="load-entrance load-delay-3" />
         </div>
       </main>
 

@@ -32,9 +32,9 @@ export const HERO_DATA = {
   primaryCta: 'Explore Our Solutions',
   secondaryCta: 'Schedule a Demo',
   stats: [
-    { value: '50+', label: 'Healthcare Partners' },
-    { value: '25+', label: 'Hospital Clients' },
-    { value: '5+', label: 'Years Experience' },
+    { value: 50, suffix: '+', label: 'Healthcare Partners' },
+    { value: 25, suffix: '+', label: 'Hospital Clients' },
+    { value: 5, suffix: '+', label: 'Years Experience' },
   ],
 };
 

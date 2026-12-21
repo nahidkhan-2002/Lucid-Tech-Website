@@ -1,4 +1,10 @@
-import { Code2, Network, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
+import {
+  Code2,
+  Network,
+  ShieldCheck,
+  CheckCircle2,
+  ArrowRight,
+} from 'lucide-react';
 import { SERVICES_DATA } from '../data/siteData';
 
 const ICON_MAP = {
@@ -49,9 +55,9 @@ export default function ServicesSection({ onSelectService }) {
               >
                 <div className="flex items-start gap-3.5">
                   <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-xs ${style.iconBox}`}
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-xs ${style.iconBox}`}
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-6 w-6" />
                   </div>
                   <div>
                     <h3 className="text-base font-bold leading-snug text-slate-900 group-hover:text-emerald-800">

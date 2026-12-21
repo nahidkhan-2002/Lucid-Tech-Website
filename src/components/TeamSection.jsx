@@ -1,6 +1,5 @@
 import { ArrowRight } from 'lucide-react';
 import { TEAM_DATA } from '../data/siteData';
-
 export default function TeamSection() {
   return (
     <section id="team" className="relative z-10 pt-16 pb-12 text-white sm:pt-20 sm:pb-16">
