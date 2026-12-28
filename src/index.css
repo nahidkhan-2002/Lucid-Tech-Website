@@ -126,6 +126,29 @@
   }
 }
 
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 .animate-partner-marquee {
   animation: partner-marquee 46s linear infinite;
 }
@@ -139,7 +162,11 @@
 }
 
 .animate-card-in {
-  animation: card-stagger-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: card-stagger-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -147,8 +174,15 @@
   .animate-subtle-shimmer,
   .animate-page-enter,
   .animate-card-in,
+  .animate-float-gentle,
   .load-entrance,
   .load-fade-in {
     animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

@@ -1,5 +1,6 @@
 import { ShieldPlus, CheckCircle2 } from 'lucide-react';
 import { PARTNERS_DATA } from '../data/siteData';
+import Reveal from './Reveal';
 
 function PartnerLogoCard({ partner, isDuplicate = false }) {
   return (
@@ -67,7 +68,7 @@ export default function PartnersSection() {
   return (
     <section id="partners" className="relative z-10 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
             Partnership Excellence
           </h2>
@@ -75,10 +76,11 @@ export default function PartnersSection() {
             Trusted by leading medical colleges, specialized hospitals, and diagnostic centers
             across Bangladesh.
           </p>
-        </div>
+        </Reveal>
 
         {/* Elevated Auto-Scrolling Showcase Frame */}
-        <div className="relative mt-10 overflow-hidden rounded-3xl border border-emerald-200/70 bg-gradient-to-b from-white via-[#F9FDFA] to-[#F1F9F4] shadow-2xl shadow-emerald-950/5">
+        <Reveal delay={120}>
+          <div className="relative mt-10 overflow-hidden rounded-3xl border border-emerald-200/70 bg-gradient-to-b from-white via-[#F9FDFA] to-[#F1F9F4] shadow-2xl shadow-emerald-950/5">
           {/* Subtle architectural dot pattern */}
           <div
             aria-hidden="true"
@@ -141,7 +143,8 @@ export default function PartnersSection() {
           <div className="relative h-1 w-full overflow-hidden bg-emerald-100/80">
             <div className="h-full w-1/2 bg-gradient-to-r from-transparent via-emerald-500/70 to-transparent animate-subtle-shimmer" />
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

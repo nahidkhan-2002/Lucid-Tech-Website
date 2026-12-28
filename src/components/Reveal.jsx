@@ -6,7 +6,8 @@ export default function Reveal({ children, delay = 0, className = '' }) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el) return undefined;
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -14,8 +15,9 @@ export default function Reveal({ children, delay = 0, className = '' }) {
           io.disconnect();
         }
       },
-      { threshold: 0, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -6% 0px' },
     );
+
     io.observe(el);
     return () => io.disconnect();
   }, []);
