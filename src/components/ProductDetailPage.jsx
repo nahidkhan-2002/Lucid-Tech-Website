@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -21,8 +22,14 @@ import {
   Clock,
   Ticket,
   BarChart3,
+  Cpu,
+  Search,
 } from 'lucide-react';
-import { PRODUCT_PAGES, SOLUTIONS_DATA } from '../data/siteData';
+import {
+  PRODUCT_PAGES,
+  SOLUTIONS_DATA,
+  HMS_ANALYZERS_DATA,
+} from '../data/siteData';
 import ParticleBackground from './ParticleBackground';
 
 const ICON_MAP = {
@@ -76,6 +83,150 @@ const THEME_CLASSES = {
     pillActive: 'bg-slate-800 text-white shadow-sm',
   },
 };
+
+function HmsMachineIntegrationSection() {
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const visibleCategories = HMS_ANALYZERS_DATA.categories
+    .filter((cat) => selectedCategory === 'all' || cat.id === selectedCategory)
+    .map((cat) => ({
+      ...cat,
+      filteredMachines: normalizedQuery
+        ? cat.machines.filter((m) => m.toLowerCase().includes(normalizedQuery))
+        : cat.machines,
+    }))
+    .filter((cat) => cat.filteredMachines.length > 0);
+
+  return (
+    <section className="relative z-10 border-t border-emerald-950/5 bg-white/95 py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Eyebrow & Headline */}
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-emerald-800 uppercase">
+            <Cpu className="h-3.5 w-3.5 text-emerald-700" />
+            <span>{HMS_ANALYZERS_DATA.eyebrow}</span>
+          </div>
+          <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {HMS_ANALYZERS_DATA.heading}
+          </h2>
+        </div>
+
+        {/* Left Visual/Metric + Right Machine Directory */}
+        <div className="mt-9 grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left Sticky Summary Column */}
+          <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-4">
+            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-2.5 shadow-md shadow-emerald-950/5">
+              <div className="overflow-hidden rounded-xl bg-slate-950">
+                <img
+                  src={HMS_ANALYZERS_DATA.previewImage}
+                  alt="LUCID HMS Analyzer Integration Terminal"
+                  className="aspect-[16/10] w-full object-cover object-center"
+                />
+              </div>
+              <div className="flex items-center justify-between px-2 pt-3 pb-1 text-xs font-semibold text-slate-700">
+                <span>Bi-directional ASTM / HL7</span>
+                <span className="text-emerald-700">Live Interfacing</span>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-[#0B2E1E] p-6 text-white shadow-lg shadow-emerald-950/15">
+              <div className="font-display text-4xl font-extrabold tracking-tight text-emerald-300 sm:text-5xl">
+                {HMS_ANALYZERS_DATA.highlightCount}
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-emerald-100/90">
+                {HMS_ANALYZERS_DATA.highlightCaption}
+              </p>
+            </div>
+          </div>
+
+          {/* Right Machine-Wise Integration List */}
+          <div className="lg:col-span-8">
+            {/* Filter Tabs & Search */}
+            <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-[#F7FBF8] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('all')}
+                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    selectedCategory === 'all'
+                      ? 'bg-brand-700 text-white shadow-xs'
+                      : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:text-emerald-800'
+                  }`}
+                >
+                  All Categories
+                </button>
+                {HMS_ANALYZERS_DATA.categories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                      selectedCategory === cat.id
+                        ? 'bg-brand-700 text-white shadow-xs'
+                        : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:text-emerald-800'
+                    }`}
+                  >
+                    {cat.title.split(',')[0].split('&')[0].trim()} ({cat.countLabel})
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative shrink-0 sm:w-52">
+                <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search analyzer..."
+                  className="w-full rounded-full border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {/* Machine Category Cards */}
+            <div className="mt-5 space-y-4">
+              {visibleCategories.length === 0 ? (
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-600">
+                  No analyzer model matched &ldquo;{searchQuery}&rdquo;.
+                </div>
+              ) : (
+                visibleCategories.map((cat) => (
+                  <div
+                    key={cat.id}
+                    className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition hover:border-emerald-200"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                      <h3 className="text-sm font-extrabold text-emerald-800 sm:text-base">
+                        {cat.title} ({cat.countLabel})
+                      </h3>
+                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                        Verified Ready
+                      </span>
+                    </div>
+
+                    <div className="mt-3.5 flex flex-wrap gap-2">
+                      {cat.filteredMachines.map((machine) => (
+                        <span
+                          key={machine}
+                          className="inline-flex items-center rounded-lg border border-slate-200/80 bg-[#F8FBF9] px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50/70 hover:text-emerald-900"
+                        >
+                          {machine}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function ProductDetailPage({
   productId,
@@ -193,7 +344,7 @@ export default function ProductDetailPage({
               <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-3.5 shadow-xl shadow-emerald-950/5">
                 <div
                   className={`overflow-hidden rounded-2xl ${
-                    product.imageFit === 'contain' ? 'bg-white' : 'bg-slate-900'
+                    product.imageFit === 'contain' ? 'bg-slate-50' : 'bg-slate-900'
                   }`}
                 >
                   <img
@@ -260,6 +411,9 @@ export default function ProductDetailPage({
           </div>
         </div>
       </section>
+
+      {/* Machine-Wise Integration List on HMS Page */}
+      {product.id === 'hms' && <HmsMachineIntegrationSection />}
     </div>
   );
 }

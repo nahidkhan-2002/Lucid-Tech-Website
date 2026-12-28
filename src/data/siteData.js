@@ -13,6 +13,12 @@ import szmcLogoImg from '../../assets/logos/partners/szmc-logo.png';
 import lucidLisPhoto from '../../assets/images/lucid_lis.JPG';
 import hmsPhoto from '../../assets/images/hms.png';
 import qmsCmhDhakaPhoto from '../../assets/images/qms-cmh-dhaka.jpg';
+import shsmchGalleryImg from '../../assets/images/shSMCH/image.png';
+import idhGalleryImg from '../../assets/images/IDH/image.png';
+import kghGalleryImg from '../../assets/images/KGH/image.png';
+import nilmrcGalleryImg from '../../assets/images/NILMRC/image.png';
+import nitorGalleryImg from '../../assets/images/NITOR/image.png';
+import szmcGalleryImg from '../../assets/images/SZMC/image.png';
 import nurulHudaPhoto from '../../assets/images/team/nurul-huda.jpg';
 import neamatulHudaPhoto from '../../assets/images/team/neamatul-huda.jpg';
 import saifKhanPhoto from '../../assets/images/team/saif-khan.png';
@@ -241,6 +247,158 @@ export const TEAM_DATA = [
   },
 ];
 
+export const HMS_ANALYZERS_DATA = {
+  eyebrow: 'WHY LUCID HMS IS BETTER · MACHINE INTEGRATION',
+  heading: '100+ analyzers already talk to Lucid HMS',
+  highlightCount: '3,000+',
+  highlightCaption: 'test reports verified during integration testing',
+  previewImage: lucidLisPhoto,
+  categories: [
+    {
+      id: 'hematology',
+      title: 'Hematology',
+      countLabel: '22',
+      machines: [
+        'Sysmex XN-1000',
+        'XN-2000',
+        'CS-1600',
+        'Stago Compact Max, Max 2, Max 3',
+        'Yumizen H2500 with SPS',
+        'ABX Pentra 120 DF',
+        'Alinity hq',
+        'Alifax ESR',
+        'CELL-DYN Ruby 3700',
+        'Teco Coatron A6',
+        'Compact STAR',
+        'Alcor Scientific',
+        'Dymind DH 76',
+        'Unimed UH 1120',
+        'Erba Elite 580',
+        'Euroassay EH590',
+        'Mispa HX 58',
+        'DxH 560',
+        'Starrsed NSTA',
+        'Biota Sabio 14',
+      ],
+    },
+    {
+      id: 'biochemistry',
+      title: 'Biochemistry & Hormone',
+      countLabel: '34',
+      machines: [
+        'ABX Pentra C400',
+        'ABX Pentra 400',
+        'Cobas 6000',
+        'Cobas e411',
+        'Cobas c311',
+        'Cobas Pro',
+        'Dimension EXL with LM',
+        'Advia 1800',
+        'Advia Centaur XP',
+        'XPT',
+        'Capillarys Octa 3',
+        'Capillarys 2',
+        'Liaison XL',
+        'Variant Turbo HbA1c',
+        'Alinity',
+        'Alinity ci',
+        'Architect i2000',
+        'c8000',
+        'Atellica CI',
+        'Maglumi X8',
+        'BA 400',
+        'Erba XL-640',
+        'XL-640 Plus',
+        'EM 200',
+        'Maccura i1000',
+        'Diestro 103AP V3, V4',
+        'Beckman Coulter AU480',
+        'DxH 560',
+        'Access 2',
+        'HumaStar 600',
+        'Selectra',
+      ],
+    },
+    {
+      id: 'immunology',
+      title: 'Immunology, Virology & Serology',
+      countLabel: '8',
+      machines: [
+        'Diasorin',
+        'Liaison XL',
+        'Alegria 2',
+        'Alinity i',
+        'Indiko Plus',
+        'Alinity ci',
+        'Architect i1000',
+      ],
+    },
+    {
+      id: 'pathology',
+      title: 'Clinical Pathology',
+      countLabel: '5',
+      machines: [
+        'LabUMat Urised 3',
+        'PKL 330 / 360 8T',
+        'Indiko Plus',
+        'Sysmex UN-2000',
+        'DIRUI FUS-1000',
+      ],
+    },
+  ],
+};
+
+export const HOSPITAL_GALLERY_ITEMS = [
+  {
+    id: 'shsmch',
+    code: 'ShSMCH',
+    hospital: 'Shaheed Suhrawardy Medical College Hospital',
+    location: 'Dhaka',
+    caption: 'Official agreement and system handover with the Hospital Director at ShSMCH, Dhaka.',
+    image: shsmchGalleryImg,
+  },
+  {
+    id: 'idh',
+    code: 'IDH',
+    hospital: 'Infectious Diseases Hospital',
+    location: 'Dhaka',
+    caption: 'Live LUCID Tech patient registration and automated ticket counter operations at IDH.',
+    image: idhGalleryImg,
+  },
+  {
+    id: 'kgh',
+    code: 'KGH',
+    hospital: 'Kurmitola General Hospital',
+    location: 'Dhaka',
+    caption: 'Hospital deployment site at Kurmitola General Hospital serving daily outpatient flow.',
+    image: kghGalleryImg,
+  },
+  {
+    id: 'nilmrc',
+    code: 'NILMRC',
+    hospital: 'National Institute of Laboratory Medicine & Referral Centre',
+    location: 'Dhaka',
+    caption: 'Official project documentation handover with leadership at NILMRC, Dhaka.',
+    image: nilmrcGalleryImg,
+  },
+  {
+    id: 'nitor',
+    code: 'NITOR',
+    hospital: 'National Institute of Traumatology and Orthopaedic Rehabilitation',
+    location: 'Dhaka',
+    caption: 'Inauguration and ribbon-cutting ceremony for digital healthcare deployment at NITOR.',
+    image: nitorGalleryImg,
+  },
+  {
+    id: 'szmc',
+    code: 'SZMC',
+    hospital: 'Shaheed Ziaur Rahman Medical College Hospital',
+    location: 'Bogura',
+    caption: 'Executive presentation and walkthrough of LUCID Tech platform in the SZMC auditorium.',
+    image: szmcGalleryImg,
+  },
+];
+
 export const GALLERY_CATEGORIES = [
   'All Implementations',
   'Hospital Training',
@@ -311,7 +469,6 @@ export const FOOTER_PRODUCTS = [
   { label: 'LUCIDCare HMS', id: 'hms' },
   { label: 'LUCID LIS', id: 'lis' },
   { label: 'LUCID QMS', id: 'qms' },
-  { label: 'LUCID PMIMS', id: 'hms' },
 ];
 
 export const PRODUCT_PAGES = {
