@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -24,11 +24,15 @@ import {
   BarChart3,
   Cpu,
   Search,
+  ScanEye,
+  Maximize2,
+  X,
 } from 'lucide-react';
 import {
   PRODUCT_PAGES,
   SOLUTIONS_DATA,
   HMS_ANALYZERS_DATA,
+  HMS_DICOM_DATA,
 } from '../data/siteData';
 import ParticleBackground from './ParticleBackground';
 
@@ -228,6 +232,121 @@ function HmsMachineIntegrationSection() {
   );
 }
 
+function HmsDicomViewerSection() {
+  const [previewCard, setPreviewCard] = useState(null);
+
+  useEffect(() => {
+    if (!previewCard) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setPreviewCard(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previewCard]);
+
+  return (
+    <section className="relative z-10 border-t border-emerald-950/5 bg-[#F4F9F5]/90 py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-emerald-800 uppercase">
+              <ScanEye className="h-3.5 w-3.5 text-emerald-700" />
+              <span>{HMS_DICOM_DATA.eyebrow}</span>
+            </div>
+            <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              {HMS_DICOM_DATA.heading}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              {HMS_DICOM_DATA.subtitle}
+            </p>
+          </div>
+
+          {/* Capability Chips */}
+          <div className="flex flex-wrap gap-2 lg:max-w-md lg:justify-end">
+            {HMS_DICOM_DATA.capabilities.map((cap) => (
+              <span
+                key={cap}
+                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-white px-3 py-1 text-xs font-medium text-emerald-900 shadow-2xs"
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                {cap}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Two DICOM Showcase Cards */}
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {HMS_DICOM_DATA.cards.map((card) => (
+            <article
+              key={card.id}
+              onClick={() => setPreviewCard(card)}
+              className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl sm:p-5 cursor-pointer"
+            >
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-950">
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="aspect-[16/10] w-full object-contain bg-slate-950 transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+                <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-white/20 bg-slate-950/75 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 backdrop-blur-xs">
+                  <Maximize2 className="h-3 w-3" />
+                  <span>{card.badge}</span>
+                </span>
+              </div>
+
+              <div className="px-1 pt-5 pb-1">
+                <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-emerald-800">
+                  {card.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {card.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Click-to-Zoom Lightbox */}
+      {previewCard && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={previewCard.title}
+          onClick={() => setPreviewCard(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-xs sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex max-h-[90vh] w-full max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-slate-950 p-3 shadow-2xl ring-1 ring-white/15 sm:p-4"
+          >
+            <button
+              type="button"
+              aria-label="Close DICOM preview"
+              onClick={() => setPreviewCard(null)}
+              className="absolute top-3 right-3 z-20 rounded-full bg-black/70 p-2 text-white transition hover:bg-black cursor-pointer"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <img
+              src={previewCard.image}
+              alt={previewCard.title}
+              className="max-h-[76vh] w-full rounded-xl object-contain"
+            />
+
+            <div className="mt-3 text-center text-white">
+              <p className="text-sm font-bold">{previewCard.title}</p>
+              <p className="mt-0.5 text-xs text-slate-300">{previewCard.description}</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function ProductDetailPage({
   productId,
   onSelectProduct,
@@ -412,8 +531,13 @@ export default function ProductDetailPage({
         </div>
       </section>
 
-      {/* Machine-Wise Integration List on HMS Page */}
-      {product.id === 'hms' && <HmsMachineIntegrationSection />}
+      {/* Machine-Wise Integration & DICOM Viewer Sections on HMS Page */}
+      {product.id === 'hms' && (
+        <>
+          <HmsMachineIntegrationSection />
+          <HmsDicomViewerSection />
+        </>
+      )}
     </div>
   );
 }

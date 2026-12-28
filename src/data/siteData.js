@@ -13,6 +13,8 @@ import szmcLogoImg from '../../assets/logos/partners/szmc-logo.png';
 import lucidLisPhoto from '../../assets/images/lucid_lis.JPG';
 import hmsPhoto from '../../assets/images/hms.png';
 import qmsCmhDhakaPhoto from '../../assets/images/qms-cmh-dhaka.jpg';
+import dicomCtImg from '../../assets/images/DICOM/image.png';
+import dicomCineImg from '../../assets/images/DICOM/image copy.png';
 import shsmchGalleryImg from '../../assets/images/shSMCH/image.png';
 import idhGalleryImg from '../../assets/images/IDH/image.png';
 import kghGalleryImg from '../../assets/images/KGH/image.png';
@@ -398,6 +400,38 @@ export const HOSPITAL_GALLERY_ITEMS = [
     image: szmcGalleryImg,
   },
 ];
+
+export const HMS_DICOM_DATA = {
+  eyebrow: 'PACS IMAGE VIEWING · LIVE IN LUCID HMS',
+  heading: 'A full DICOM viewer in the browser',
+  subtitle:
+    'Inspect CT scans, angiograms, and multi-file imaging studies directly inside LUCIDCare HMS without installing external desktop PACS software.',
+  capabilities: [
+    'Soft, Lung & Bone Window Presets',
+    'Pan, Zoom, Rotate & Flip',
+    '1:1 Calibration & Reset',
+    'Multi-File Studies',
+    'Cine Loop Playback (10 FPS)',
+  ],
+  cards: [
+    {
+      id: 'ct-presets',
+      title: 'CT with window presets',
+      description:
+        'Chest CT with Soft, Lung and Bone presets, pan, zoom, rotate and flip.',
+      badge: 'W: 500 · L: 50',
+      image: dicomCtImg,
+    },
+    {
+      id: 'multi-file-cine',
+      title: 'Multi-file studies and cine',
+      description:
+        'Several studies per patient; a 96-frame angiogram played as cine.',
+      badge: '96 Frames · Cine 10 FPS',
+      image: dicomCineImg,
+    },
+  ],
+};
 
 export const GALLERY_CATEGORIES = [
   'All Implementations',
