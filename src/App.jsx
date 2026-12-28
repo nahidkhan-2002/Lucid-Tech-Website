@@ -25,6 +25,12 @@ function parseRouteFromHash() {
   if (hash === '#services') {
     return { page: 'services', productId: null };
   }
+  if (hash === '#about') {
+    return { page: 'about', productId: null };
+  }
+  if (hash === '#certifications') {
+    return { page: 'certifications', productId: null };
+  }
   if (hash.startsWith('#product-')) {
     const productId = hash.replace('#product-', '');
     if (['hms', 'lis', 'qms'].includes(productId)) {
@@ -126,7 +132,10 @@ export default function App() {
             onContactSales={handleRequestDemo}
           />
         ) : activePage === 'about' ? (
-          <AboutUs />
+          <AboutUs
+            onNavigate={handleNavigate}
+            onRequestContact={handleRequestDemo}
+          />
         ) : activePage === 'certifications' ? (
           <CertificationsSection />
         ) : activePage === 'services' ? (
