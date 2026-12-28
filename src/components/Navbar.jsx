@@ -7,7 +7,7 @@ import { CONTACT_INFO } from '../data/siteData';
 const NAV_ITEMS = [
   { label: 'Home', page: 'home', hash: '#top' },
   { label: 'About', page: 'about', hash: '#about' },
-  { label: 'Services', page: 'home', hash: '#services' },
+  { label: 'Services', page: 'services', hash: '#services' },
   { label: 'Products', page: 'home', hash: '#solutions' },
   { label: 'Gallery', page: 'gallery', hash: '#gallery' },
 ];
@@ -33,7 +33,8 @@ export default function Navbar({ activePage, onNavigate, onRequestDemo }) {
       (item.page === 'gallery' && activePage === 'gallery') ||
       (item.label === 'Products' && activePage === 'product') ||
       (item.label === 'Home' && activePage === 'home') ||
-      (item.label === 'About' && activePage === 'about')
+      (item.label === 'About' && activePage === 'about') ||
+      (item.label === 'Services' && activePage === 'services')
     );
   }
 

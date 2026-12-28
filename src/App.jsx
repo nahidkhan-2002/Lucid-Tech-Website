@@ -14,12 +14,16 @@ import ParticleBackground from './components/ParticleBackground';
 import SplashScreen from './components/SplashScreen';
 import AboutUs from './components/AboutUs';
 import CertificationsSection from './components/CertificationsSection';
+import ServicesPage from './components/ServicesPage';
 import NumberSlot from './components/NumberSlot';
 
 function parseRouteFromHash() {
   const hash = window.location.hash;
   if (hash === '#gallery') {
     return { page: 'gallery', productId: 'lis' };
+  }
+  if (hash === '#services') {
+    return { page: 'services', productId: null };
   }
   if (hash.startsWith('#product-')) {
     const productId = hash.replace('#product-', '');
@@ -119,6 +123,8 @@ export default function App() {
           <AboutUs />
         ) : activePage === 'certifications' ? (
           <CertificationsSection />
+        ) : activePage === 'services' ? (
+          <ServicesPage />
         ) : (
           <div className="animate-page-enter load-entrance load-delay-1">
             {/* Light Theme Band with Emerald Particle Network */}
