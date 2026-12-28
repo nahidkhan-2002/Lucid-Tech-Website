@@ -11,7 +11,7 @@ import shsmchCrestImg from '../../assets/logos/partners/shsmch-crest.png';
 import sbfLogoImg from '../../assets/logos/partners/sbf-logo.png';
 import szmcLogoImg from '../../assets/logos/partners/szmc-logo.png';
 import lucidLisPhoto from '../../assets/images/lucid_lis.JPG';
-import heroDashboardPhoto from '../../assets/images/hero-dashboard.jpg';
+import hmsPhoto from '../../assets/images/hms.png';
 import qmsCmhDhakaPhoto from '../../assets/images/qms-cmh-dhaka.jpg';
 import nurulHudaPhoto from '../../assets/images/team/nurul-huda.jpg';
 import neamatulHudaPhoto from '../../assets/images/team/neamatul-huda.jpg';
@@ -385,7 +385,8 @@ export const PRODUCT_PAGES = {
       { value: '25+', label: 'Hospital Deployments', icon: 'Hospital' },
       { value: '99.9%', label: 'System Uptime', icon: 'Activity' },
     ],
-    image: heroDashboardPhoto,
+    image: hmsPhoto,
+    imageFit: 'contain',
     highlightsBar: ['OPD, IPD & Emergency Unified', 'Integrated Pharmacy & Billing'],
     modulesHeading: 'Hospital Management System Core Modules',
     modulesSubheading:

@@ -66,7 +66,13 @@ export default function App() {
       window.history.replaceState(null, '', hash);
     }
 
-    if (page === 'gallery' || page === 'product') {
+    if (
+      page === 'gallery' ||
+      page === 'product' ||
+      page === 'services' ||
+      page === 'about' ||
+      page === 'certifications'
+    ) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -124,7 +130,10 @@ export default function App() {
         ) : activePage === 'certifications' ? (
           <CertificationsSection />
         ) : activePage === 'services' ? (
-          <ServicesPage />
+          <ServicesPage
+            onBackHome={() => handleNavigate('home', '#top')}
+            onRequestQuote={handleRequestDemo}
+          />
         ) : (
           <div className="animate-page-enter load-entrance load-delay-1">
             {/* Light Theme Band with Emerald Particle Network */}
@@ -134,7 +143,11 @@ export default function App() {
                 handleNavigate={handleNavigate}
                 className="load-entrance load-delay-2"
               />
-              <ServicesSection onSelectService={setSelectedService} className="load-entrance load-delay-3" />
+              <ServicesSection
+                onSelectService={setSelectedService}
+                onViewAllServices={() => handleNavigate('services', '#services')}
+                className="load-entrance load-delay-3"
+              />
               <SolutionsSection onSelectSolution={handleOpenProduct} className="load-entrance load-delay-4" />
               <PartnersSection className="load-entrance load-delay-5" />
             </div>
